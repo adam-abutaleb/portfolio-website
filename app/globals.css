@@ -1,6 +1,26 @@
 @import "tailwindcss";
 
+:root {
+  --water: #a5f0f7;
+  --water-deep: #0e7490;
+  --surface: #ffffff;
+  --text: #0b2a3a;
+  --muted: #476472;
+  --accent: #0369a1;
+}
+
 @theme inline {
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
+  --color-water: var(--water);
+  --color-water-deep: var(--water-deep);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text);
 }
