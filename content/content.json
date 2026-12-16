@@ -1,0 +1,109 @@
+{
+  "site": {
+    "name": "Adam Abutaleb",
+    "tagline": "Aspiring Quant Developer / Software Engineer",
+    "email": "aabutaleb2007@gmail.com",
+    "github": "https://github.com/adam-abutaleb",
+    "linkedin": "https://www.linkedin.com/in/adam-a-372943383/",
+    "resumePath": "/resume.pdf"
+  },
+  "story": {
+    "paragraphs": [
+      "I'm a Computer Science and Mathematics double major at Worcester State University, working toward a career as a quant developer or software engineer.",
+      "Outside the classroom, I teach swimming and work as a lifeguard at Goldfish Swim School, where I was promoted to Golden Teacher and now train new instructors. Teaching taught me to break complex skills into clear steps and stay calm when it matters. That is also how I approach code.",
+      "My Stock Portfolio Analyzer project brought the two sides together. I loaded about 407,000 daily prices for 162 S&P 500 stocks into MySQL and tested five portfolios against the index. I'm looking for quant developer and software engineering internships. Explore my projects below, or get in touch."
+    ],
+    "targetRoles": ["Quant Developer Intern", "Software Engineer Intern"]
+  },
+  "projects": [
+    {
+      "slug": "stock-portfolio-analyzer",
+      "title": "Stock Portfolio Analyzer",
+      "outcome": "Bulk-loaded ~407,000 daily prices for 162 S&P 500 stocks into a 10-table MySQL schema and benchmarked five portfolios against the index (+185.3%): three beat it, two did not.",
+      "tags": ["MySQL", "SQL", "MySQL Workbench"],
+      "repoUrl": "https://github.com/adam-abutaleb/stock-portfolio-analyzer"
+    },
+    {
+      "slug": "2048-wildtile",
+      "title": "2048 with WildTile Mode",
+      "outcome": "One shared game-logic class powers both a terminal version and a Swing GUI, with two original tile types (Frenzy doubles, Split halves).",
+      "tags": ["Java", "Swing", "Git"],
+      "repoUrl": "https://github.com/adam-abutaleb/2048-java"
+    },
+    {
+      "slug": "fitness-center-management",
+      "title": "Fitness Center Management System",
+      "outcome": "Multi-class Java application managing member and trainer data for up to 100 users, with input validation, ratings averages and bonus-eligibility logic.",
+      "tags": ["Java", "OOP", "Git", "GitLab"],
+      "repoUrl": "https://github.com/adam-abutaleb/fitness-center-management-project"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Golden Teacher (Swim Instructor & Lifeguard)",
+      "org": "Goldfish Swim School, Marlboro, MA",
+      "start": "July 2024",
+      "end": "Present",
+      "bullets": [
+        "Promoted to Golden Teacher, a designation reserved for top-performing instructors who exceed expectations in teaching quality and student outcomes.",
+        "Trained and mentored incoming instructors, turning personal teaching methodology into structured onboarding trusted by management."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S. in Computer Science and Mathematics (Double Major)",
+      "school": "Worcester State University",
+      "start": "Fall 2025",
+      "end": "Expected May 2029",
+      "courses": [
+        "Data Structures",
+        "Discrete Structures",
+        "Database Design",
+        "Probability & Statistics",
+        "Calculus I & II"
+      ],
+      "honors": ["Dean's List (Fall 2025, Spring 2026)", "GPA: 4.0/4.0"]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        { "name": "Java", "learnedFrom": "Coursework" },
+        { "name": "Python", "learnedFrom": "Self-taught" },
+        { "name": "SQL / MySQL", "learnedFrom": "Coursework" },
+        { "name": "HTML", "learnedFrom": "Self-taught" },
+        { "name": "CSS", "learnedFrom": "Self-taught" }
+      ]
+    },
+    {
+      "category": "Data/Quant",
+      "items": [
+        { "name": "Relational Database Design", "learnedFrom": "Coursework" },
+        { "name": "Probability & Statistics", "learnedFrom": "Coursework" }
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": [
+        { "name": "Git", "learnedFrom": "Project" },
+        { "name": "GitLab", "learnedFrom": "Coursework" },
+        { "name": "MySQL Workbench", "learnedFrom": "Coursework" },
+        { "name": "Java Swing", "learnedFrom": "Project" },
+        { "name": "VS Code", "learnedFrom": "Self-taught" },
+        { "name": "Command Line/Unix", "learnedFrom": "Self-taught" }
+      ]
+    },
+    {
+      "category": "Fundamentals",
+      "items": [
+        { "name": "Object-Oriented Programming", "learnedFrom": "Coursework" },
+        { "name": "Data Structures", "learnedFrom": "Coursework" },
+        { "name": "Algorithms", "learnedFrom": "Coursework" },
+        { "name": "Debugging", "learnedFrom": "Project" },
+        { "name": "Version Control", "learnedFrom": "Project" }
+      ]
+    }
+  ]
+}
