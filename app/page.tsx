@@ -1,3 +1,7 @@
 export default function Home() {
-  return <p>Pool Portfolio</p>;
+  return (
+    <main id="main">
+      <p>Pool Portfolio</p>
+    </main>
+  );
 }
