@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { SectionNav, sections } from "@/components/SectionNav";
+import { Education } from "@/components/sections/Education";
+import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Story } from "@/components/sections/Story";
 import { content } from "@/content";
@@ -11,8 +13,8 @@ const comingSoon = <p className="text-muted mt-4">Coming soon</p>;
 const sectionBodies: Record<SectionId, ReactNode> = {
   story: <Story />,
   projects: <Projects />,
-  experience: comingSoon,
-  education: comingSoon,
+  experience: <Experience />,
+  education: <Education />,
   skills: comingSoon,
   connect: comingSoon,
 };
