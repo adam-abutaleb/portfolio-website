@@ -3,6 +3,7 @@ import { SectionNav, sections } from "@/components/SectionNav";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
 import { Story } from "@/components/sections/Story";
 import { content } from "@/content";
 
@@ -15,7 +16,7 @@ const sectionBodies: Record<SectionId, ReactNode> = {
   projects: <Projects />,
   experience: <Experience />,
   education: <Education />,
-  skills: comingSoon,
+  skills: <Skills />,
   connect: comingSoon,
 };
 
