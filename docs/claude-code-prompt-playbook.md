@@ -312,6 +312,20 @@ Commit: "style: make home responsive at 375, 768 and 1280"
 
 ---
 
+# M3b: Restyle (editorial dusk pool)
+
+Run these two before the landing page. Full prompt: [m3b-restyle-prompt.md](prompts/m3b-restyle-prompt.md). Style rules live in CLAUDE.md ("Visual style") and spec section 4.3.
+
+### Commit 14a: `style(theme): retune tokens to dusk palette and editorial type`
+
+Goal: new palette and fonts. Re-value the `:root` tokens (night palette), add `--accent-soft`, swap Inter and Space Grotesk for Fraunces, Hanken Grotesk and Michroma via `next/font/google`, and set base body, heading and label styles. No component changes.
+
+### Commit 14b: `style(home): restyle home to editorial layout`
+
+Goal: apply the look to every `/home` section (roman-numeral nav with a Résumé link, large light-serif headings, hairline dividers, underlined arrow links, counters). No new behavior; add only the optional `site.eyebrow` and `site.highlights` content fields.
+
+---
+
 # M3: Landing
 
 ### Commit 15: `feat(landing): add landing page with four choices`
@@ -320,7 +334,7 @@ Commit: "style: make home responsive at 375, 768 and 1280"
 Goal: Build the landing page.
 
 Do:
-- Replace `app/page.tsx` with: the name (h1), the one-liner, and four equal-weight choices as real links: "Continue on the site" (/home), "Resume" (/resume.pdf), "GitHub", "LinkedIn" (external links in a new tab, rel noopener noreferrer).
+- Replace `app/page.tsx` in the editorial style (CLAUDE.md "Visual style"): an italic eyebrow, the name (h1) set very large, the one-liner with `site.highlights` words in italic accent, and four equal-weight choices as underlined text links with arrow glyphs, real links: "Continue on the site" (/home), "Resume" (/resume.pdf), "GitHub", "LinkedIn" (external links in a new tab, rel noopener noreferrer).
 - Use a full-height centered layout; all four choices must be visible without scrolling on a 375x667 screen. Use a 2x2 grid on mobile and a row on desktop.
 - All text from content.site.
 
@@ -357,7 +371,7 @@ Commit: "feat: add resume.pdf and wire resume links"
 Goal: Add the static pool look.
 
 Do:
-- Add a fixed full-viewport background to the layout using a vertical gradient from `--water` (top) to `--water-deep` (bottom). Pure CSS, no JS.
+- Add a fixed full-viewport background to the layout using a vertical dusk gradient from `--water` (top) to `--water-deep` (bottom), with optional faint star dots (radial gradients) and an inline-SVG grain. Pure CSS, no JS, no image assets.
 - Make sure text over it stays readable (use `--surface` panels behind content blocks if needed).
 
 Don't: add the slider or canvas.

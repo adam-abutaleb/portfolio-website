@@ -1,6 +1,6 @@
 # Pool Portfolio
 
-Personal portfolio website for Adam Abutaleb (Aspiring Quant Developer / Software Engineer), built to land software engineering and quant developer roles. Visual theme: a swimming pool. A recruiter should get from landing to resume in 1 click and to any project in 2 clicks.
+Personal portfolio website for Adam Abutaleb (Aspiring Quant Developer / Software Engineer), built to land software engineering and quant developer roles. Visual theme: a swimming pool from daylight to night, in an editorial style (see "Visual style" below). A recruiter should get from landing to resume in 1 click and to any project in 2 clicks.
 
 Full spec: docs/portfolio-mvp-spec.md. Prompt list: docs/claude-code-prompt-playbook.md. Prompts for each milestone: docs/prompts/.
 
@@ -47,6 +47,7 @@ The repo starts with a skeleton of EMPTY (0 byte) files created in M0. Each is f
 | components/sections/Experience.tsx, components/sections/Education.tsx, components/Timeline.tsx | 11 |
 | components/sections/Skills.tsx, components/SkillTags.tsx | 12 |
 | components/sections/Connect.tsx, components/CopyEmail.tsx | 13 |
+| (restyle only, no new files) app/globals.css, app/layout.tsx, content/*, SectionNav and the home components | 14a, 14b |
 | public/resume.pdf (new; delete public/.gitkeep) | 16 |
 | theme/depth.ts, components/DepthSlider.tsx | 18 |
 | scripts/check-contrast.ts | 20 |
@@ -68,12 +69,19 @@ Not in the skeleton on purpose: route files (an empty page.tsx breaks the build)
 - TypeScript strict. No `any`. Prefer named exports for components, default exports only where Next.js requires them (page, layout).
 - Server components by default. `"use client"` only for `DepthSlider`, `Ripples` and `CopyEmail`, and only where needed.
 - All site copy comes from `content/content.json` through `content/index.ts`. Never hardcode copy in components. Content is validated with zod at build time.
-- Styling is Tailwind utility classes. Theme colors come from CSS variables (`--water`, `--water-deep`, `--surface`, `--text`, `--muted`, `--accent`) mapped in the Tailwind theme. Never hardcode hex colors in components.
+- Styling is Tailwind utility classes. Theme colors come from CSS variables (`--water`, `--water-deep`, `--surface`, `--text`, `--muted`, `--accent`, plus `--accent-soft` added in 14a) mapped in the Tailwind theme. Never hardcode hex colors in components. Fonts come from `next/font/google` and are exposed as `--font-display`, `--font-sans` and `--font-label` (see "Visual style").
 - Import components directly; no barrel `index.ts` files in `components/`.
 - Files use the `@/*` import alias.
 
+## Visual style (restyle in commits 14a and 14b)
+Reference for the look: omaribrahim.me. Match the styling only. Do not copy its copy, illustrations, project names or section names, and do not add illustrated scenes or any image assets.
+- Palette: deep indigo night with warm cream text and a peach accent. Night (deep end) anchors: `--water-deep` #11123a, `--text` #f2ecdb, `--accent` #ffb7a0, `--accent-soft` #ffd3c0. Shallow stops swap to a warm cream surface with indigo text. Every stop must stay WCAG AA (check:contrast in commit 20).
+- Type: Fraunces light (weight 300) for display headings and body copy, with very large headings and tight negative letter-spacing; Hanken Grotesk for links and UI text; Michroma, uppercase with wide tracking, only for small labels (nav links, counters, captions), never below 11px. Load with `next/font/google`; no other font packages.
+- Editorial details: a small italic lowercase eyebrow above the hero name; role words in the tagline set in italic with the accent color; nav and section labels with roman numerals (I, II, III...) derived from the section order; links are underlined text with an arrow glyph (↗ for external, ↓ for in-page), not boxed buttons; counters like "01 / 03"; thin hairline dividers instead of cards and boxes; generous whitespace.
+- Backdrop: CSS only (a dusk gradient from `--water` to `--water-deep`, optional faint star dots with radial gradients, optional film grain as a tiny inline SVG noise). Static, no JS, never behind text at low contrast.
+
 ## Theme and motion
-- The depth slider changes the palette across 5 stops (shallow end to deep end) and doubles as light/dark mode. The choice persists in `localStorage` under `depth`, and a small inline script in `app/layout.tsx` applies it before first paint to prevent a flash.
+- The depth slider changes the palette across 5 stops (shallow end to deep end, daylight cream to night indigo) and doubles as light/dark mode. The choice persists in `localStorage` under `depth`, and a small inline script in `app/layout.tsx` applies it before first paint to prevent a flash.
 - Click ripples are a canvas effect, loaded lazily, paused when the tab is hidden, and disabled under `prefers-reduced-motion`.
 - Effects must never hurt readability or performance.
 
@@ -84,4 +92,4 @@ Not in the skeleton on purpose: route files (an empty page.tsx breaks the build)
 - Responsive: mobile first; verify at 375, 768 and 1280 px.
 
 ## Out of scope for the MVP (do not build unless a prompt says so)
-Project detail pages, lane-line nav, day/night toggle, caustics shimmer, dive transition, contact form, blog, analytics, i18n, 3D or sound. See "Later" in docs/portfolio-mvp-spec.md.
+Project detail pages, lane-line nav, separate day/night toggle, caustics shimmer, dive transition, illustrated hero art, scroll-driven or parallax animation, contact form, blog, analytics, i18n, 3D or sound. See "Later" in docs/portfolio-mvp-spec.md.

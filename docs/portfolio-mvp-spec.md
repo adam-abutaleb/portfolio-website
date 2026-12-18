@@ -1,7 +1,7 @@
 # Pool Portfolio: MVP Design Spec
 
 **Goal:** A personal portfolio that gets a recruiter or hiring manager from "who is this?" to "I want to interview them" in under 60 seconds, for software engineering and quant dev roles.
-**Status:** Draft v0.2, 2026-12-16
+**Status:** Draft v0.3, 2026-12-18
 **Stack (fixed):** React, Next.js (App Router), Tailwind CSS, Node.js
 
 ---
@@ -31,7 +31,7 @@
 ## 4. MVP scope
 
 ### 4.1 Landing
-Full-screen pool background, name, and one line ("Software Engineer / Quant Developer"). Four equal choices, all real `<a>` links, visible without scrolling on a 375px phone:
+Full-screen dusk-pool backdrop, a small italic eyebrow, the name set very large in a light serif, and one line ("Software Engineer / Quant Developer") with the role words in italic accent color. Four equal choices styled as underlined text links with arrow glyphs, all real `<a>` links, visible without scrolling on a 375px phone:
 
 | Choice | Action |
 |---|---|
@@ -51,13 +51,20 @@ Full-screen pool background, name, and one line ("Software Engineer / Quant Deve
 | **Skills** | Grouped tags (Languages, Systems, Data/Quant, Tools). Each tag shows **where you learned it** (Coursework, Internship, Project, Self-taught) on hover or tap. |
 | **Connect** | Email (`mailto:` plus copy button), LinkedIn, GitHub, Resume download. No form. |
 
-### 4.3 Pool theme (MVP = two interactions)
-1. **Depth slider** (shallow end to deep end). It changes the palette from bright aqua to deep navy, and acts as the light/dark mode. Keyboard operable (`role="slider"`), saved to `localStorage`, defaults to `prefers-color-scheme`.
+### 4.3 Visual style (editorial dusk pool)
+Styling reference: omaribrahim.me (style only: no copied copy, art or section names).
+- **Palette:** deep indigo night, warm cream text, peach accent (`--water-deep` #11123a, `--text` #f2ecdb, `--accent` #ffb7a0, `--accent-soft` #ffd3c0 at the deep end). Lighter stops move toward a warm cream surface with indigo text.
+- **Type:** Fraunces light for display and body; Hanken Grotesk for links and UI; Michroma uppercase, wide tracking, 11px or larger, for labels only. All via `next/font/google`.
+- **Details:** italic lowercase eyebrow; italic accent words in the tagline; roman-numeral nav and section labels; underlined text links with arrows (↗ external, ↓ in-page); "01 / 03" counters; hairline dividers instead of boxed cards; Résumé link in the sticky nav.
+- **Backdrop:** CSS only (gradient, optional star dots, optional inline-SVG grain). No illustration assets.
+
+### 4.4 Pool theme (MVP = two interactions)
+1. **Depth slider** (shallow end to deep end). It changes the palette from a daylight cream to the deep indigo night, and acts as the light/dark mode. Keyboard operable (`role="slider"`), saved to `localStorage`, defaults to `prefers-color-scheme`.
 2. **Click ripples** on the background (small canvas effect), plus a static or CSS-animated water gradient.
 
 Rules: theme is implemented as CSS custom properties that Tailwind reads (e.g. `--water`, `--text`, `--accent`). WCAG AA contrast at every depth. Animations pause on hidden tabs and are replaced by a static gradient under reduced motion.
 
-### 4.4 Technical architecture
+### 4.5 Technical architecture
 
 | Layer | Choice |
 |---|---|
@@ -84,7 +91,7 @@ Rules: theme is implemented as CSS custom properties that Tailwind reads (e.g. `
 
 **Theme flash:** a tiny inline script in `layout.tsx` sets the saved depth before first paint, so the page never flashes the wrong theme.
 
-### 4.5 Non-functional basics
+### 4.6 Non-functional basics
 - Initial JS under 150KB gzipped; effects load after first paint.
 - Semantic HTML, visible focus, skip link, alt text.
 - Title, meta description and Open Graph image.
@@ -138,18 +145,25 @@ Each skeleton file is mapped to the single commit that fills it (see the ownersh
 | 13 | `feat(home): add Connect section` | Email `mailto:` with copy button, LinkedIn, GitHub, resume download. Real URLs from content. |
 | 14 | `style: make home responsive at 375, 768 and 1280` | Layout checked at all three widths. No horizontal scroll. |
 
+### M3b: Restyle (before the landing page)
+
+| # | Commit message | Completes |
+|---|---|---|
+| 14a | `style(theme): retune tokens to dusk palette and editorial type` | `globals.css` tokens re-valued (night palette) plus `--accent-soft`; Fraunces, Hanken Grotesk and Michroma via `next/font/google` replace Inter and Space Grotesk; body, heading and label base styles. |
+| 14b | `style(home): restyle home to editorial layout` | Nav, section headings, Story, Projects, Timelines, Skills and Connect restyled per section 4.3. Content and behavior unchanged apart from the optional `site.eyebrow` and `site.highlights` fields. Still no horizontal scroll at 375, 768 and 1280. |
+
 ### M3: Landing (Days 7 to 8)
 
 | # | Commit message | Completes |
 |---|---|---|
-| 15 | `feat(landing): add landing page with four choices` | `/` with name, one-liner and four `<a>` links: Continue, Resume, GitHub, LinkedIn. All four visible on a 375px screen. |
+| 15 | `feat(landing): add landing page with four choices` | `/` in the editorial style with eyebrow, name, one-liner and four `<a>` links: Continue, Resume, GitHub, LinkedIn. All four visible on a 375px screen. |
 | 16 | `feat: add resume.pdf and wire resume links` | `public/resume.pdf` added (ATS-friendly). Landing and Connect links open it. |
 
 ### M4: Pool theme (Days 9 to 11)
 
 | # | Commit message | Completes |
 |---|---|---|
-| 17 | `feat(theme): add water gradient background` | Shallow-to-deep gradient background on both pages using tokens. Static; no JS. |
+| 17 | `feat(theme): add water gradient background` | Dusk gradient (`--water` to `--water-deep`), optional star dots and grain, on both pages using tokens. Static; no JS. |
 | 18 | `feat(theme): add depth slider` | Client component with `role="slider"`, arrow-key support, updates CSS variables across 4 to 5 depth stops. Saved to `localStorage`. |
 | 19 | `fix(theme): prevent theme flash before hydration` | Inline script in `layout.tsx` applies saved depth (or `prefers-color-scheme` default) before first paint. |
 | 20 | `fix(a11y): enforce AA contrast at every depth` | Text and accent colors adjusted so each depth stop passes WCAG AA. Checked with a contrast tool. |
