@@ -1,5 +1,20 @@
+import type { ReactNode } from "react";
 import { SectionNav, sections } from "@/components/SectionNav";
+import { Story } from "@/components/sections/Story";
 import { content } from "@/content";
+
+type SectionId = (typeof sections)[number]["id"];
+
+const comingSoon = <p className="text-muted mt-4">Coming soon</p>;
+
+const sectionBodies: Record<SectionId, ReactNode> = {
+  story: <Story />,
+  projects: comingSoon,
+  experience: comingSoon,
+  education: comingSoon,
+  skills: comingSoon,
+  connect: comingSoon,
+};
 
 export default function HomePage() {
   return (
@@ -21,7 +36,7 @@ export default function HomePage() {
             >
               {label}
             </h2>
-            <p className="text-muted mt-4">Coming soon</p>
+            {sectionBodies[id]}
           </section>
         ))}
       </main>
