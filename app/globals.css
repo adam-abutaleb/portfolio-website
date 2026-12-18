@@ -1,28 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --water: #a5f0f7;
-  --water-deep: #0e7490;
-  --surface: #ffffff;
-  --text: #0b2a3a;
-  --muted: #476472;
-  --accent: #0369a1;
+  --water: #2b1f6b;
+  --water-deep: #11123a;
+  --surface: #17184a;
+  --text: #f2ecdb;
+  --muted: #b9b5d9;
+  --accent: #ffb7a0;
+  --accent-soft: #ffd3c0;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-hanken-grotesk);
+  --font-display: var(--font-fraunces);
+  --font-label: var(--font-michroma);
   --color-water: var(--water);
   --color-water-deep: var(--water-deep);
   --color-surface: var(--surface);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
 }
 
-body {
-  background-color: var(--surface);
-  color: var(--text);
+@layer base {
+  body {
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+}
+
+@utility label {
+  font-family: var(--font-label), sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 html {
