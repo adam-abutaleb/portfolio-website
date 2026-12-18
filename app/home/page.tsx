@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SectionNav, sections } from "@/components/SectionNav";
+import { SectionNav, roman, sections } from "@/components/SectionNav";
 import { Connect } from "@/components/sections/Connect";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
@@ -22,20 +22,23 @@ const sectionBodies: Record<SectionId, ReactNode> = {
 export default function HomePage() {
   return (
     <>
-      <header className="bg-surface/90 sticky top-0 z-40 backdrop-blur">
+      <header className="bg-water-deep/80 sticky top-0 z-40 backdrop-blur">
         <SectionNav />
       </header>
-      <main id="main" className="mx-auto max-w-5xl px-4">
-        {sections.map(({ id, label }) => (
+      <main id="main" className="mx-auto max-w-5xl px-5 md:px-8">
+        {sections.map(({ id, label }, index) => (
           <section
             key={id}
             id={id}
             aria-labelledby={`${id}-heading`}
-            className="scroll-mt-16 py-16"
+            className="border-muted/30 scroll-mt-16 border-t py-20 first:border-t-0 md:py-28"
           >
+            <p aria-hidden="true" className="label text-muted">
+              {roman(index)}
+            </p>
             <h2
               id={`${id}-heading`}
-              className="font-display text-text text-3xl font-semibold"
+              className="font-display text-text mt-4 text-[clamp(3rem,9vw,6rem)] break-words"
             >
               {label}
             </h2>
@@ -43,10 +46,16 @@ export default function HomePage() {
           </section>
         ))}
       </main>
-      <footer className="border-water-deep/20 border-t">
-        <p className="text-muted mx-auto max-w-5xl px-4 py-6 text-sm">
-          {content.site.name}
-        </p>
+      <footer className="border-muted/30 border-t">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-8 md:px-8">
+          <p className="font-display text-muted text-lg">{content.site.name}</p>
+          <a
+            href="#main"
+            className="text-accent focus-visible:outline-accent rounded font-sans text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Back to top<span aria-hidden="true"> ↑</span>
+          </a>
+        </div>
       </footer>
     </>
   );

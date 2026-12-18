@@ -4,22 +4,17 @@ export function Story() {
   const { paragraphs, targetRoles } = content.story;
 
   return (
-    <div className="mt-6 max-w-prose space-y-4 leading-7">
+    <div className="mt-10 max-w-xl space-y-6 text-xl leading-9 md:text-2xl md:leading-10">
       {paragraphs.map((paragraph) => (
         <p key={paragraph} className="text-text">
           {paragraph}
         </p>
       ))}
-      <div className="border-accent bg-water/30 rounded-md border-l-4 px-4 py-3">
-        <p className="text-muted text-sm font-medium">Looking for</p>
-        <ul className="mt-2 flex flex-wrap gap-2">
+      <div className="pt-4">
+        <p className="label text-muted">Looking for</p>
+        <ul className="text-accent mt-3 flex flex-wrap gap-x-8 gap-y-1 italic">
           {targetRoles.map((role) => (
-            <li
-              key={role}
-              className="bg-surface text-text border-water-deep/20 rounded-full border px-3 py-1 text-sm font-medium"
-            >
-              {role}
-            </li>
+            <li key={role}>{role}</li>
           ))}
         </ul>
       </div>

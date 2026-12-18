@@ -13,6 +13,8 @@ export const learnedFromValues = [
 const siteSchema = z.object({
   name: text,
   tagline: text,
+  eyebrow: text.optional(),
+  highlights: z.array(text).optional(),
   email: z.email("Must be a valid email address"),
   github: url,
   linkedin: url,

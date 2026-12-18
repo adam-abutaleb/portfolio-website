@@ -41,7 +41,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={handleCopy}
-        className="border-water-deep/30 text-text hover:border-accent focus-visible:outline-accent rounded-md border px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="text-muted hover:text-accent focus-visible:outline-accent rounded font-sans text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         Copy email
       </button>
