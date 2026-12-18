@@ -30,7 +30,7 @@ export function SkillTags({ categories }: { categories: SkillCategory[] }) {
                   <span
                     id={sourceId}
                     role="tooltip"
-                    className="bg-text text-surface absolute top-full left-0 z-10 mt-2 hidden rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap group-focus-within:block group-hover:block"
+                    className="bg-text text-surface absolute top-full left-0 z-10 mt-2 hidden w-max max-w-56 rounded-md px-3 py-1.5 text-xs font-medium group-focus-within:block group-hover:block"
                   >
                     Learned from: {skill.learnedFrom}
                   </span>

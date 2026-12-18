@@ -10,7 +10,7 @@ export function Connect() {
   return (
     <ul className="mt-6 space-y-4">
       <li className="flex flex-wrap items-center gap-3">
-        <a href={`mailto:${email}`} className={linkClass}>
+        <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
           {email}
         </a>
         <CopyEmail email={email} />
