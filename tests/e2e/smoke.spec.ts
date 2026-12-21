@@ -175,3 +175,38 @@ test.describe("depth slider overlay", () => {
     });
   }
 });
+
+test.describe("redesign", () => {
+  test("/home lists the four projects in content order", async ({ page }) => {
+    await page.goto("/home");
+    const rows = page
+      .getByRole("region", { name: "Projects" })
+      .getByRole("article");
+    await expect(rows).toHaveCount(4);
+    const titles = await rows
+      .getByRole("heading", { level: 3 })
+      .allTextContents();
+    expect(titles.map((title) => title.replace("↗", "").trim())).toEqual(
+      content.projects.map((project) => project.title),
+    );
+  });
+
+  test("the D shortcut changes the depth and Shift+D reverses it", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("depth", "0");
+    });
+    await page.goto("/home");
+    const root = page.locator("html");
+    await expect(root).toHaveAttribute("data-depth", "0");
+
+    await page.keyboard.press("d");
+    await expect(root).toHaveAttribute("data-depth", "1");
+    await page.keyboard.press("d");
+    await expect(root).toHaveAttribute("data-depth", "2");
+    await page.keyboard.press("Shift+D");
+    await expect(root).toHaveAttribute("data-depth", "1");
+    await expect(slider(page)).toHaveAttribute("aria-valuenow", "1");
+  });
+});
