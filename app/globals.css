@@ -98,7 +98,7 @@ body::before {
 body::after {
   bottom: auto;
   height: 60vh;
-  opacity: calc(var(--stars) * 0.6);
+  opacity: calc(var(--stars) * 0.5);
   background-image:
     radial-gradient(1px 1px at 8% 12%, var(--text) 50%, transparent 52%),
     radial-gradient(1px 1px at 17% 41%, var(--text) 50%, transparent 52%),
