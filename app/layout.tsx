@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk, Michroma } from "next/font/google";
 import type { ReactNode } from "react";
 import { DepthSlider } from "@/components/DepthSlider";
+import { Ripples } from "@/components/Ripples";
 import { buildDepthInitScript } from "@/theme/depth";
 import "./globals.css";
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {children}
         <DepthSlider />
+        <Ripples />
       </body>
     </html>
   );
