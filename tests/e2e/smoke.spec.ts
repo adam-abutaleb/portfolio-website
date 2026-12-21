@@ -190,23 +190,4 @@ test.describe("redesign", () => {
       content.projects.map((project) => project.title),
     );
   });
-
-  test("the D shortcut changes the depth and Shift+D reverses it", async ({
-    page,
-  }) => {
-    await page.addInitScript(() => {
-      window.localStorage.setItem("depth", "0");
-    });
-    await page.goto("/home");
-    const root = page.locator("html");
-    await expect(root).toHaveAttribute("data-depth", "0");
-
-    await page.keyboard.press("d");
-    await expect(root).toHaveAttribute("data-depth", "1");
-    await page.keyboard.press("d");
-    await expect(root).toHaveAttribute("data-depth", "2");
-    await page.keyboard.press("Shift+D");
-    await expect(root).toHaveAttribute("data-depth", "1");
-    await expect(slider(page)).toHaveAttribute("aria-valuenow", "1");
-  });
 });

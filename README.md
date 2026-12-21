@@ -77,7 +77,7 @@ To add a project, append an object to the `projects` array:
 
 ## How the depth theme works
 
-The slider at the bottom right moves between five stops, from a cream "shallow end" to an indigo "deep end", and doubles as light and dark mode. Each stop is a set of CSS variables defined in `theme/depth.ts`; `applyDepth` writes them onto the root element. The choice is stored in `localStorage` under `depth`, and a small inline script in `app/layout.tsx` applies it before first paint so the page does not flash. With nothing stored, the system color scheme picks the shallow or deep end. Pressing D moves one stop deeper and Shift+D one stop shallower.
+The slider at the bottom right moves between five stops, from a cream "shallow end" to an indigo "deep end", and doubles as light and dark mode. Each stop is a set of CSS variables defined in `theme/depth.ts`; `applyDepth` writes them onto the root element. The choice is stored in `localStorage` under `depth`, and a small inline script in `app/layout.tsx` applies it before first paint so the page does not flash. With nothing stored, the system color scheme picks the shallow or deep end.
 
 ## Accessibility and performance
 

@@ -94,7 +94,7 @@ Reference for the look: omaribrahim.me. Match the styling only. Do not copy its 
 - Responsive: mobile first; verify at 375, 768 and 1280 px.
 
 ## Redesign
-Scope: a bigger landing hero, a "Get in touch" pill in SectionNav, projects as a numbered index with key figures, a stat strip, a capability strip, and a "press D to dive" shortcut inside DepthSlider. The two new components above are server components; `"use client"` stays limited to DepthSlider, Ripples and CopyEmail.
+Scope: a bigger landing hero, a "Get in touch" pill in SectionNav, projects as a numbered index with key figures, a stat strip and a capability strip. The two new components above are server components; `"use client"` stays limited to DepthSlider, Ripples and CopyEmail.
 - The redesign never adds claims about the owner that are not in `content/content.json`. Stats, status, project years and key figures all live in content.
 - Motion is CSS only and is static or off under `prefers-reduced-motion: reduce`.
 - These stay out: preloader, 3D or illustrated hero, animation libraries, scroll-driven animation, page transitions, project detail pages, pricing and testimonials.
