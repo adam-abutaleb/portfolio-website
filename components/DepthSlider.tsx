@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import {
   DEFAULT_DEPTH,
@@ -37,10 +37,26 @@ function getServerSnapshot(): number {
   return DEFAULT_DEPTH;
 }
 
+function commitDepth(next: number): void {
+  const clamped = clampDepth(next);
+  applyDepth(clamped, document.documentElement);
+  storeDepth(clamped);
+  notify();
+}
+
+const TYPING_TARGETS = "input, textarea, select, [contenteditable]";
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (target instanceof HTMLElement && target.isContentEditable) return true;
+  return target.closest(TYPING_TARGETS) !== null;
+}
+
 export function DepthSlider() {
   const depth = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const trackRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const descriptionId = useId();
 
   useEffect(() => {
     const initial =
@@ -52,12 +68,17 @@ export function DepthSlider() {
     notify();
   }, []);
 
-  function commit(next: number) {
-    const clamped = clampDepth(next);
-    applyDepth(clamped, document.documentElement);
-    storeDepth(clamped);
-    notify();
-  }
+  useEffect(() => {
+    function onKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.defaultPrevented) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key !== "d" && event.key !== "D") return;
+      if (isTypingTarget(event.target)) return;
+      commitDepth(getSnapshot() + (event.shiftKey ? -1 : 1));
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   function depthFromPointer(clientX: number): number {
     const track = trackRef.current;
@@ -81,18 +102,18 @@ export function DepthSlider() {
     };
     if (!(event.key in steps)) return;
     event.preventDefault();
-    commit(steps[event.key]);
+    commitDepth(steps[event.key]);
   }
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     dragging.current = true;
     event.currentTarget.setPointerCapture(event.pointerId);
-    commit(depthFromPointer(event.clientX));
+    commitDepth(depthFromPointer(event.clientX));
   }
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     if (!dragging.current) return;
-    commit(depthFromPointer(event.clientX));
+    commitDepth(depthFromPointer(event.clientX));
   }
 
   function onPointerEnd(event: PointerEvent<HTMLDivElement>) {
@@ -109,8 +130,18 @@ export function DepthSlider() {
       data-no-ripple
       className="bg-water-deep/80 border-muted/30 fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full border py-1 pr-2 pl-4 backdrop-blur"
     >
+      <span
+        aria-hidden="true"
+        className="label text-muted hidden whitespace-nowrap sm:inline [@media(hover:none)]:hidden"
+      >
+        Press D to dive
+      </span>
       <span aria-hidden="true" className="label text-muted">
         Depth
+      </span>
+      <span id={descriptionId} className="sr-only">
+        Press D to move to a deeper stop, or Shift and D to move to a shallower
+        one.
       </span>
       <div
         ref={trackRef}
@@ -121,6 +152,8 @@ export function DepthSlider() {
         aria-valuemax={MAX_DEPTH}
         aria-valuenow={depth}
         aria-valuetext={DEPTH_STOPS[depth].name}
+        aria-keyshortcuts="D"
+        aria-describedby={descriptionId}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
