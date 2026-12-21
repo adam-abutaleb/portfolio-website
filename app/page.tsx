@@ -1,9 +1,86 @@
-export default function Home() {
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { content } from "@/content";
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renderTagline(
+  tagline: string,
+  highlights: string[] = [],
+): ReactNode[] {
+  const terms = highlights.filter((term) => term.length > 0);
+  if (terms.length === 0) return [tagline];
+  const pattern = new RegExp(`(${terms.map(escapeRegExp).join("|")})`);
+  return tagline.split(pattern).map((part, index) =>
+    terms.includes(part) ? (
+      <em key={index} className="text-accent italic">
+        {part}
+      </em>
+    ) : (
+      part
+    ),
+  );
+}
+
+const linkClass =
+  "font-sans text-text decoration-accent hover:text-accent focus-visible:outline-accent inline-flex min-h-11 items-center gap-1.5 rounded text-base whitespace-nowrap sm:text-lg underline decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
+
+function ExternalLink({ href, label }: { href: string; label: string }) {
   return (
-    <main id="main" className="bg-surface p-8">
-      <p className="text-text">Pool Portfolio</p>
-      <p className="text-muted">Placeholder page</p>
-      <p className="text-accent">Token colors applied</p>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={linkClass}
+    >
+      {label}
+      <span aria-hidden="true">↗</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+export default function Landing() {
+  const { name, tagline, eyebrow, highlights, resumePath, github, linkedin } =
+    content.site;
+
+  return (
+    <main
+      id="main"
+      className="bg-water-deep flex min-h-dvh flex-col justify-center px-6 py-12 sm:px-10 lg:px-16"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        {eyebrow ? (
+          <p className="text-accent-soft mb-4 text-lg italic">{eyebrow}</p>
+        ) : null}
+        <h1 className="text-text text-[4rem] leading-[0.95] tracking-[-0.04em] sm:text-[6rem] lg:text-[8rem]">
+          {name}
+        </h1>
+        <p className="text-muted mt-6 max-w-2xl text-xl sm:text-2xl">
+          {renderTagline(tagline, highlights)}
+        </p>
+        <nav aria-label="Primary choices" className="mt-10">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-10">
+            <li>
+              <Link href="/home" className={linkClass}>
+                Continue on the site
+                <span aria-hidden="true">↓</span>
+              </Link>
+            </li>
+            <li>
+              <ExternalLink href={resumePath} label="Resume" />
+            </li>
+            <li>
+              <ExternalLink href={github} label="GitHub" />
+            </li>
+            <li>
+              <ExternalLink href={linkedin} label="LinkedIn" />
+            </li>
+          </ul>
+        </nav>
+      </div>
     </main>
   );
 }
