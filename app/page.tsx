@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { StatusBadge } from "@/components/StatusBadge";
 import { content } from "@/content";
 
 const pageTitle = `${content.site.name} | ${content.site.tagline}`;
@@ -106,7 +105,6 @@ export default function Landing() {
             </li>
           </ul>
         </nav>
-        <StatusBadge className="mt-6 sm:absolute sm:right-10 sm:bottom-24 sm:mt-0 lg:right-16" />
       </div>
     </main>
   );

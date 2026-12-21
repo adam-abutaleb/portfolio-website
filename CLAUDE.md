@@ -54,7 +54,6 @@ The repo starts with a skeleton of EMPTY (0 byte) files created in M0. Each is f
 | components/Ripples.tsx | 21 |
 | tests/unit/content.test.ts, tests/unit/depth.test.ts, tests/unit/contrast.test.ts | 23 |
 | tests/e2e/smoke.spec.ts | 24 |
-| components/StatusBadge.tsx (new, server component) | redesign 3 |
 | components/StatStrip.tsx (new, server component) | redesign 6 |
 | components/CapabilityStrip.tsx (new, server component) | redesign 7 |
 
@@ -95,7 +94,7 @@ Reference for the look: omaribrahim.me. Match the styling only. Do not copy its 
 - Responsive: mobile first; verify at 375, 768 and 1280 px.
 
 ## Redesign
-Scope: a bigger landing hero with a status badge, a "Get in touch" pill in SectionNav, projects as a numbered index with key figures, a stat strip, a capability strip, and a "press D to dive" shortcut inside DepthSlider. The three new components above are server components; `"use client"` stays limited to DepthSlider, Ripples and CopyEmail.
+Scope: a bigger landing hero, a "Get in touch" pill in SectionNav, projects as a numbered index with key figures, a stat strip, a capability strip, and a "press D to dive" shortcut inside DepthSlider. The two new components above are server components; `"use client"` stays limited to DepthSlider, Ripples and CopyEmail.
 - The redesign never adds claims about the owner that are not in `content/content.json`. Stats, status, project years and key figures all live in content.
 - Motion is CSS only and is static or off under `prefers-reduced-motion: reduce`.
 - These stay out: preloader, 3D or illustrated hero, animation libraries, scroll-driven animation, page transitions, project detail pages, pricing and testimonials.

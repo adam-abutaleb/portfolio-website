@@ -75,20 +75,6 @@ html {
   scroll-behavior: smooth;
 }
 
-@keyframes status-badge-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .status-badge-ring {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: status-badge-spin 40s linear infinite;
-  }
-}
-
 @keyframes capability-scroll {
   to {
     transform: translateX(-50%);
