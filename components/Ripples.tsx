@@ -36,6 +36,8 @@ export function Ripples() {
     let active: Ripple | null = null;
     let origin = { x: 0, y: 0 };
     let ready = false;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = motionQuery.matches;
     let idleHandle: number | null = null;
     let timeoutHandle: number | null = null;
 
@@ -87,7 +89,7 @@ export function Ripples() {
     }
 
     function onPointerDown(event: PointerEvent) {
-      if (!ready || document.hidden) return;
+      if (!ready || reduced || document.hidden) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       const target = event.target;
       if (target instanceof Element && target.closest(IGNORED_TARGETS)) return;
@@ -131,9 +133,16 @@ export function Ripples() {
       if (document.hidden) stop();
     }
 
+    function onMotionChange(event: MediaQueryListEvent) {
+      reduced = event.matches;
+      if (reduced) stop();
+    }
+
     function init() {
       resize();
       ready = true;
+      if (reduced) stop();
+      motionQuery.addEventListener("change", onMotionChange);
       window.addEventListener("pointerdown", onPointerDown);
       window.addEventListener("pointermove", onPointerMove);
       window.addEventListener("pointerup", onPointerEnd);
@@ -153,6 +162,7 @@ export function Ripples() {
       if (timeoutHandle !== null) window.clearTimeout(timeoutHandle);
       stop();
       ready = false;
+      motionQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerEnd);
