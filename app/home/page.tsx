@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SectionNav, roman, sections } from "@/components/SectionNav";
+import { CapabilityStrip } from "@/components/CapabilityStrip";
 import { Connect } from "@/components/sections/Connect";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
@@ -13,7 +14,12 @@ type SectionId = (typeof sections)[number]["id"];
 
 const sectionBodies: Record<SectionId, ReactNode> = {
   story: <Story />,
-  projects: <Projects />,
+  projects: (
+    <>
+      <Projects />
+      <CapabilityStrip />
+    </>
+  ),
   experience: <Experience />,
   education: <Education />,
   skills: <Skills />,

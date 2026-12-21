@@ -89,7 +89,47 @@ html {
   }
 }
 
+@keyframes capability-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .capability-track {
+    animation: capability-scroll 60s linear infinite;
+  }
+
+  .capability-strip:hover .capability-track {
+    animation-play-state: paused;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .capability-strip {
+    height: auto;
+  }
+
+  .capability-track {
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .capability-run {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    white-space: normal;
+  }
+
+  .capability-run li > span:last-child {
+    padding-inline: 1rem;
+  }
+
+  .capability-dup {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
