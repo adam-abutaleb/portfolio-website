@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { StatusBadge } from "@/components/StatusBadge";
 import { content } from "@/content";
 
 function escapeRegExp(value: string): string {
@@ -54,15 +55,17 @@ export default function Landing() {
     >
       <div className="mx-auto w-full max-w-6xl">
         {eyebrow ? (
-          <p className="text-accent-soft mb-4 text-lg italic">{eyebrow}</p>
+          <p className="text-accent-soft mb-3 text-lg italic sm:mb-4">
+            {eyebrow}
+          </p>
         ) : null}
-        <h1 className="text-text text-[4rem] leading-[0.95] tracking-[-0.04em] sm:text-[6rem] lg:text-[8rem]">
+        <h1 className="text-text text-[4rem] leading-[0.88] tracking-[-0.045em] sm:text-[7rem] lg:text-[9rem] xl:text-[11rem]">
           {name}
         </h1>
-        <p className="text-muted mt-6 max-w-2xl text-xl sm:text-2xl">
+        <p className="text-muted mt-4 max-w-3xl text-xl leading-snug sm:mt-6 sm:text-3xl sm:leading-normal">
           {renderTagline(tagline, highlights)}
         </p>
-        <nav aria-label="Primary choices" className="mt-10">
+        <nav aria-label="Primary choices" className="mt-8 sm:mt-10">
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-10">
             <li>
               <Link href="/home" className={linkClass}>
@@ -81,6 +84,7 @@ export default function Landing() {
             </li>
           </ul>
         </nav>
+        <StatusBadge className="mt-6 sm:absolute sm:right-10 sm:bottom-24 sm:mt-0 lg:right-16" />
       </div>
     </main>
   );
