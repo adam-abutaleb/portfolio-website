@@ -7,7 +7,30 @@
     "email": "aabutaleb2007@gmail.com",
     "github": "https://github.com/adam-abutaleb",
     "linkedin": "https://www.linkedin.com/in/adam-a-372943383/",
-    "resumePath": "/resume.pdf"
+    "resumePath": "/resume.pdf",
+    "status": {
+      "text": "Open to quant developer and software engineering internships",
+      "location": "Boston, MA",
+      "timezone": "Eastern Time"
+    },
+    "stats": [
+      {
+        "value": "4",
+        "label": "Projects"
+      },
+      {
+        "value": "5",
+        "label": "Languages"
+      },
+      {
+        "value": "4.0",
+        "label": "GPA"
+      },
+      {
+        "value": "~407,000",
+        "label": "Price rows loaded"
+      }
+    ]
   },
   "story": {
     "paragraphs": [
@@ -23,21 +46,50 @@
       "title": "Stock Portfolio Analyzer",
       "outcome": "Bulk-loaded ~407,000 daily prices for 162 S&P 500 stocks into a 10-table MySQL schema and benchmarked five portfolios against the index (+185.3%): three beat it, two did not.",
       "tags": ["MySQL", "SQL", "MySQL Workbench"],
-      "repoUrl": "https://github.com/adam-abutaleb/stock-portfolio-analyzer"
+      "repoUrl": "https://github.com/adam-abutaleb/stock-portfolio-analyzer",
+      "year": "2026",
+      "facts": [
+        {
+          "label": "Trading days",
+          "value": "2,517"
+        },
+        {
+          "label": "Price rows",
+          "value": "~407,000"
+        },
+        {
+          "label": "S&P 500 return",
+          "value": "+185.3%"
+        },
+        {
+          "label": "Top stock",
+          "value": "NVIDIA +26,907.8%"
+        }
+      ]
     },
     {
       "slug": "2048-wildtile",
       "title": "2048 with WildTile Mode",
       "outcome": "One shared game-logic class powers both a terminal version and a Swing GUI, with two original tile types (Frenzy doubles, Split halves).",
       "tags": ["Java", "Swing", "Git"],
-      "repoUrl": "https://github.com/adam-abutaleb/2048-java"
+      "repoUrl": "https://github.com/adam-abutaleb/2048-java",
+      "year": "2026"
     },
     {
       "slug": "fitness-center-management",
       "title": "Fitness Center Management System",
       "outcome": "Multi-class Java application managing member and trainer data for up to 100 users, with input validation, ratings averages and bonus-eligibility logic.",
       "tags": ["Java", "OOP", "Git", "GitLab"],
-      "repoUrl": "https://github.com/adam-abutaleb/fitness-center-management-project"
+      "repoUrl": "https://github.com/adam-abutaleb/fitness-center-management-project",
+      "year": "2026"
+    },
+    {
+      "slug": "tic-tac-toe",
+      "title": "Tic-Tac-Toe (Terminal)",
+      "outcome": "Two-player terminal game in Python on a 3x3 board that detects wins across rows, columns and both diagonals, detects draws, and re-prompts on non-numeric, out-of-range or already-taken moves instead of crashing.",
+      "tags": ["Python", "2D lists", "Input validation"],
+      "year": "2026",
+      "repoUrl": "https://github.com/adam-abutaleb/TicTacToe"
     }
   ],
   "experience": [
@@ -72,39 +124,93 @@
     {
       "category": "Languages",
       "items": [
-        { "name": "Java", "learnedFrom": "Coursework" },
-        { "name": "Python", "learnedFrom": "Self-taught" },
-        { "name": "SQL / MySQL", "learnedFrom": "Coursework" },
-        { "name": "HTML", "learnedFrom": "Self-taught" },
-        { "name": "CSS", "learnedFrom": "Self-taught" }
+        {
+          "name": "Java",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "Python",
+          "learnedFrom": "Self-taught"
+        },
+        {
+          "name": "SQL / MySQL",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "HTML",
+          "learnedFrom": "Self-taught"
+        },
+        {
+          "name": "CSS",
+          "learnedFrom": "Self-taught"
+        }
       ]
     },
     {
       "category": "Data/Quant",
       "items": [
-        { "name": "Relational Database Design", "learnedFrom": "Coursework" },
-        { "name": "Probability & Statistics", "learnedFrom": "Coursework" }
+        {
+          "name": "Relational Database Design",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "Probability & Statistics",
+          "learnedFrom": "Coursework"
+        }
       ]
     },
     {
       "category": "Tools",
       "items": [
-        { "name": "Git", "learnedFrom": "Project" },
-        { "name": "GitLab", "learnedFrom": "Coursework" },
-        { "name": "MySQL Workbench", "learnedFrom": "Coursework" },
-        { "name": "Java Swing", "learnedFrom": "Project" },
-        { "name": "VS Code", "learnedFrom": "Self-taught" },
-        { "name": "Command Line/Unix", "learnedFrom": "Self-taught" }
+        {
+          "name": "Git",
+          "learnedFrom": "Project"
+        },
+        {
+          "name": "GitLab",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "MySQL Workbench",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "Java Swing",
+          "learnedFrom": "Project"
+        },
+        {
+          "name": "VS Code",
+          "learnedFrom": "Self-taught"
+        },
+        {
+          "name": "Command Line/Unix",
+          "learnedFrom": "Self-taught"
+        }
       ]
     },
     {
       "category": "Fundamentals",
       "items": [
-        { "name": "Object-Oriented Programming", "learnedFrom": "Coursework" },
-        { "name": "Data Structures", "learnedFrom": "Coursework" },
-        { "name": "Algorithms", "learnedFrom": "Coursework" },
-        { "name": "Debugging", "learnedFrom": "Project" },
-        { "name": "Version Control", "learnedFrom": "Project" }
+        {
+          "name": "Object-Oriented Programming",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "Data Structures",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "Algorithms",
+          "learnedFrom": "Coursework"
+        },
+        {
+          "name": "Debugging",
+          "learnedFrom": "Project"
+        },
+        {
+          "name": "Version Control",
+          "learnedFrom": "Project"
+        }
       ]
     }
   ]

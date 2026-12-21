@@ -61,15 +61,36 @@ describe("content schema", () => {
     expect(issuePaths(data)).toContain("projects.0.slug");
   });
 
-  it("rejects more than three projects", () => {
+  it("rejects more than four projects", () => {
     const data = clone();
-    data.projects = [
-      data.projects[0],
-      data.projects[0],
-      data.projects[0],
-      data.projects[0],
-    ];
+    data.projects = Array.from({ length: 5 }, () => data.projects[0]);
     expect(contentSchema.safeParse(data).success).toBe(false);
+  });
+
+  it("rejects a project missing its year", () => {
+    const data = clone();
+    delete (data.projects[0] as Partial<Content["projects"][number]>).year;
+    expect(issuePaths(data)).toContain("projects.0.year");
+  });
+
+  it("rejects a malformed facts entry", () => {
+    const data = clone();
+    data.projects[0].facts = [
+      { label: "Trading days" },
+    ] as unknown as Content["projects"][number]["facts"];
+    expect(issuePaths(data)).toContain("projects.0.facts.0.value");
+  });
+
+  it("rejects a missing status field", () => {
+    const data = clone();
+    delete (data.site.status as Partial<Content["site"]["status"]>).location;
+    expect(issuePaths(data)).toContain("site.status.location");
+  });
+
+  it("rejects an empty stats list", () => {
+    const data = clone();
+    data.site.stats = [];
+    expect(issuePaths(data)).toContain("site.stats");
   });
 
   it("rejects a skill with an unknown learnedFrom value", () => {

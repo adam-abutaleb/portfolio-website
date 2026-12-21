@@ -19,6 +19,12 @@ const siteSchema = z.object({
   github: url,
   linkedin: url,
   resumePath: text,
+  status: z.object({
+    text,
+    location: text,
+    timezone: text,
+  }),
+  stats: z.array(z.object({ value: text, label: text })).min(1),
 });
 
 const storySchema = z.object({
@@ -33,6 +39,8 @@ const projectSchema = z.object({
   title: text,
   outcome: text,
   tags: z.array(text).min(1),
+  year: text,
+  facts: z.array(z.object({ label: text, value: text })).optional(),
   repoUrl: url,
   demoUrl: url.optional(),
 });
@@ -67,7 +75,7 @@ const skillCategorySchema = z.object({
 export const contentSchema = z.object({
   site: siteSchema,
   story: storySchema,
-  projects: z.array(projectSchema).min(1).max(3),
+  projects: z.array(projectSchema).min(1).max(4),
   experience: z.array(experienceSchema).min(1),
   education: z.array(educationSchema).min(1),
   skills: z.array(skillCategorySchema).min(1),
