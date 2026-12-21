@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk, Michroma } from "next/font/google";
 import type { ReactNode } from "react";
+import { DepthSlider } from "@/components/DepthSlider";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
+        <DepthSlider />
       </body>
     </html>
   );

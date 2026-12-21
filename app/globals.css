@@ -67,6 +67,10 @@
   text-transform: uppercase;
 }
 
+footer {
+  margin-bottom: 4.5rem;
+}
+
 html {
   scroll-behavior: smooth;
 }
