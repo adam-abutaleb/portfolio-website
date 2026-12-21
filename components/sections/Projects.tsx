@@ -2,18 +2,13 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { content } from "@/content";
 
 export function Projects() {
-  const total = content.projects.length;
-
   return (
-    <div className="mt-10">
+    <ol className="divide-muted/30 border-muted/30 mt-10 divide-y border-y">
       {content.projects.map((project, index) => (
-        <ProjectCard
-          key={project.slug}
-          project={project}
-          index={index}
-          total={total}
-        />
+        <li key={project.slug}>
+          <ProjectCard project={project} index={index} />
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
