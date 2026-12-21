@@ -33,7 +33,7 @@ const linkClass = `${baseLinkClass} text-muted hover:text-accent`;
 export function SectionNav() {
   return (
     <nav aria-label="Sections" className="border-muted/20 border-b">
-      <div className="mx-auto flex max-w-6xl [scrollbar-width:none] items-center gap-x-6 overflow-x-auto px-5 py-3 md:px-8">
+      <div className="mx-auto flex max-w-7xl [scrollbar-width:none] items-center gap-x-6 overflow-x-auto px-5 py-3 md:px-8">
         <a
           href="#main"
           className="font-display text-text focus-visible:outline-accent shrink-0 rounded text-xl tracking-tight whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -60,6 +60,14 @@ export function SectionNav() {
         >
           Résumé<span aria-hidden="true"> ↗</span>
         </a>
+        <div className="bg-water-deep sticky right-0 shrink-0 pl-2 xl:static xl:bg-transparent xl:pl-0">
+          <a
+            href={`mailto:${content.site.email}`}
+            className="border-accent text-accent hover:bg-accent hover:text-water-deep focus-visible:outline-accent inline-flex min-h-11 items-center rounded-full border px-4 font-sans text-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            Get in touch
+          </a>
+        </div>
       </div>
     </nav>
   );
