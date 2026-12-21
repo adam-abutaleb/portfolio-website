@@ -6,6 +6,7 @@ import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Story } from "@/components/sections/Story";
+import { StatStrip } from "@/components/StatStrip";
 import { content } from "@/content";
 
 type SectionId = (typeof sections)[number]["id"];
@@ -30,12 +31,15 @@ export default function HomePage() {
         tabIndex={-1}
         className="mx-auto max-w-5xl px-5 focus:outline-none md:px-8"
       >
+        <div className="pt-12 md:pt-16">
+          <StatStrip />
+        </div>
         {sections.map(({ id, label }, index) => (
           <section
             key={id}
             id={id}
             aria-labelledby={`${id}-heading`}
-            className="border-muted/30 scroll-mt-16 border-t py-20 first:border-t-0 md:py-28"
+            className="border-muted/30 scroll-mt-16 border-t py-20 first-of-type:border-t-0 md:py-28"
           >
             <p aria-hidden="true" className="label text-muted">
               {roman(index)}
