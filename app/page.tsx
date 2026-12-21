@@ -49,7 +49,7 @@ export default function Landing() {
   return (
     <main
       id="main"
-      className="bg-water-deep flex min-h-dvh flex-col justify-center px-6 py-12 sm:px-10 lg:px-16"
+      className="flex min-h-dvh flex-col justify-center px-6 py-12 sm:px-10 lg:px-16"
     >
       <div className="mx-auto w-full max-w-6xl">
         {eyebrow ? (
