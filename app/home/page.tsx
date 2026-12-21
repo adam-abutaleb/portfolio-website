@@ -25,7 +25,11 @@ export default function HomePage() {
       <header className="bg-water-deep/80 sticky top-0 z-40 backdrop-blur">
         <SectionNav />
       </header>
-      <main id="main" className="mx-auto max-w-5xl px-5 md:px-8">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl px-5 focus:outline-none md:px-8"
+      >
         {sections.map(({ id, label }, index) => (
           <section
             key={id}

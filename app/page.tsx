@@ -49,7 +49,8 @@ export default function Landing() {
   return (
     <main
       id="main"
-      className="flex min-h-dvh flex-col justify-center px-6 py-12 sm:px-10 lg:px-16"
+      tabIndex={-1}
+      className="flex min-h-dvh flex-col justify-center px-6 py-12 focus:outline-none sm:px-10 lg:px-16"
     >
       <div className="mx-auto w-full max-w-6xl">
         {eyebrow ? (
