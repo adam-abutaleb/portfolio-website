@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SectionNav, roman, sections } from "@/components/SectionNav";
 import { CapabilityStrip } from "@/components/CapabilityStrip";
@@ -9,6 +10,29 @@ import { Skills } from "@/components/sections/Skills";
 import { Story } from "@/components/sections/Story";
 import { StatStrip } from "@/components/StatStrip";
 import { content } from "@/content";
+
+const pageTitle = "Portfolio";
+const pageDescription = content.story.paragraphs[0];
+
+export const metadata: Metadata = {
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: "/home" },
+  openGraph: {
+    title: `${pageTitle} | ${content.site.name}`,
+    description: pageDescription,
+    type: "website",
+    siteName: content.site.name,
+    url: "/home",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | ${content.site.name}`,
+    description: pageDescription,
+    images: ["/twitter-image"],
+  },
+};
 
 type SectionId = (typeof sections)[number]["id"];
 

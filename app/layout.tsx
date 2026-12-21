@@ -3,6 +3,7 @@ import { Fraunces, Hanken_Grotesk, Michroma } from "next/font/google";
 import type { ReactNode } from "react";
 import { DepthSlider } from "@/components/DepthSlider";
 import { Ripples } from "@/components/Ripples";
+import { content } from "@/content";
 import { buildDepthInitScript } from "@/theme/depth";
 import "./globals.css";
 
@@ -26,24 +27,27 @@ const michroma = Michroma({
   display: "swap",
 });
 
-const title = "Adam Abutaleb | Software Engineer & Quant Developer";
-const description =
-  "Portfolio of Adam Abutaleb, an aspiring quant developer and software engineer. Projects, experience, skills and resume.";
+const SITE_URL = "https://portfolio-website-cyan-two-39.vercel.app";
+
+const { name, tagline } = content.site;
+const defaultTitle = `${name} | ${tagline}`;
+const defaultDescription = `${tagline}. ${content.site.status.text}.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
-  title,
-  description,
+  metadataBase: new URL(SITE_URL),
+  title: { default: defaultTitle, template: `%s | ${name}` },
+  description: defaultDescription,
+  robots: { index: true, follow: true },
   openGraph: {
-    title,
-    description,
+    title: defaultTitle,
+    description: defaultDescription,
     type: "website",
-    siteName: "Adam Abutaleb",
+    siteName: name,
   },
   twitter: {
-    card: "summary",
-    title,
-    description,
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
   },
 };
 
