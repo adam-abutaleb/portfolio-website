@@ -54,6 +54,9 @@ The repo starts with a skeleton of EMPTY (0 byte) files created in M0. Each is f
 | components/Ripples.tsx | 21 |
 | tests/unit/content.test.ts, tests/unit/depth.test.ts, tests/unit/contrast.test.ts | 23 |
 | tests/e2e/smoke.spec.ts | 24 |
+| components/StatusBadge.tsx (new, server component) | redesign 3 |
+| components/StatStrip.tsx (new, server component) | redesign 6 |
+| components/CapabilityStrip.tsx (new, server component) | redesign 7 |
 
 Not in the skeleton on purpose: route files (an empty page.tsx breaks the build), PDFs and images, tool configs (vitest.config.ts, playwright.config.ts) and a separate tokens.css. Delete a `.gitkeep` as soon as a real file lands in its folder.
 
@@ -90,6 +93,12 @@ Reference for the look: omaribrahim.me. Match the styling only. Do not copy its 
 - Performance: Lighthouse mobile Performance 90+, Accessibility 95+; initial JS under 150KB gzipped.
 - Security: no third-party trackers; security headers added in commit 27.
 - Responsive: mobile first; verify at 375, 768 and 1280 px.
+
+## Redesign
+Scope: a bigger landing hero with a status badge, a "Get in touch" pill in SectionNav, projects as a numbered index with key figures, a stat strip, a capability strip, and a "press D to dive" shortcut inside DepthSlider. The three new components above are server components; `"use client"` stays limited to DepthSlider, Ripples and CopyEmail.
+- The redesign never adds claims about the owner that are not in `content/content.json`. Stats, status, project years and key figures all live in content.
+- Motion is CSS only and is static or off under `prefers-reduced-motion: reduce`.
+- These stay out: preloader, 3D or illustrated hero, animation libraries, scroll-driven animation, page transitions, project detail pages, pricing and testimonials.
 
 ## Out of scope for the MVP (do not build unless a prompt says so)
 Project detail pages, lane-line nav, separate day/night toggle, caustics shimmer, dive transition, illustrated hero art, scroll-driven or parallax animation, contact form, blog, analytics, i18n, 3D or sound. See "Later" in docs/portfolio-mvp-spec.md.
