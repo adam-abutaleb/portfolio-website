@@ -46,6 +46,18 @@ export function ProjectCard({
         <p className="text-text mt-5 max-w-2xl text-lg leading-8">
           {project.outcome}
         </p>
+        {project.facts && project.facts.length > 0 ? (
+          <dl className="border-muted/30 mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t pt-5 md:grid-cols-4">
+            {project.facts.map(({ label, value }) => (
+              <div key={label} className="min-w-0">
+                <dt className="label text-muted">{label}</dt>
+                <dd className="text-text mt-2 font-mono text-base break-words">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           <a
             href={project.repoUrl}
