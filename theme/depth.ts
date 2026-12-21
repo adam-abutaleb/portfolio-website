@@ -124,3 +124,20 @@ export function storeDepth(index: number): void {
     return;
   }
 }
+
+export function buildDepthInitScript(): string {
+  const stops = JSON.stringify(DEPTH_STOPS.map((stop) => stop.vars));
+  const key = JSON.stringify(DEPTH_STORAGE_KEY);
+  return [
+    "(function(){",
+    `var stops=${stops};`,
+    "var d=null;",
+    `try{var raw=localStorage.getItem(${key});`,
+    `if(raw!==null&&/^\\d$/.test(raw)&&Number(raw)<=${MAX_DEPTH}){d=Number(raw);}}catch(e){}`,
+    `if(d===null){d=window.matchMedia("(prefers-color-scheme: dark)").matches?${MAX_DEPTH}:0;}`,
+    "var r=document.documentElement;var v=stops[d];",
+    "for(var k in v){r.style.setProperty(k,v[k]);}",
+    'r.setAttribute("data-depth",String(d));',
+    "})();",
+  ].join("");
+}

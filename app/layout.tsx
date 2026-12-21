@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk, Michroma } from "next/font/google";
 import type { ReactNode } from "react";
 import { DepthSlider } from "@/components/DepthSlider";
+import { buildDepthInitScript } from "@/theme/depth";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -49,8 +50,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${fraunces.variable} ${hankenGrotesk.variable} ${michroma.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: buildDepthInitScript() }} />
+      </head>
       <body className="antialiased">
         <a
           href="#main"
