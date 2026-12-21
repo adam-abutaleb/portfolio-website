@@ -2,7 +2,7 @@
 
 Personal portfolio website for Adam Abutaleb (Aspiring Quant Developer / Software Engineer), built to land software engineering and quant developer roles. Visual theme: a swimming pool from daylight to night, in an editorial style (see "Visual style" below). A recruiter should get from landing to resume in 1 click and to any project in 2 clicks.
 
-Full spec: docs/portfolio-mvp-spec.md. Prompt list: docs/claude-code-prompt-playbook.md. Prompts for each milestone: docs/prompts/.
+Full spec: docs/portfolio-mvp-spec.md.
 
 ## Owner details
 - Name: Adam Abutaleb
@@ -33,7 +33,7 @@ Next.js (App Router), React, TypeScript, Tailwind CSS, Node.js 22. No Vite, no E
 - `theme/depth.ts` depth stops and apply/read functions (single source of truth for theme values)
 - `scripts/` Node scripts (e.g. `check-contrast.ts`)
 - `tests/unit/` Vitest, `tests/e2e/` Playwright
-- `public/` static assets, `docs/` specs and prompts
+- `public/` static assets, `docs/` spec and deployment notes
 
 ## Skeleton and file ownership
 The repo starts with a skeleton of EMPTY (0 byte) files created in M0. Each is filled by exactly one commit. Fill empty files in place; never create duplicates, rename them or move them. If a task needs a file that is not in this table, say so and ask before adding it.

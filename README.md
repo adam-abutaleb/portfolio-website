@@ -53,7 +53,7 @@ The end-to-end tests start `npm run start`, so run `npm run build` first. Instal
 - `scripts/`: Node scripts, such as `check-contrast.ts`
 - `tests/unit/`: Vitest tests; `tests/e2e/`: Playwright tests
 - `public/`: static files, including `resume.pdf`
-- `docs/`: specs, deployment notes and the prompts used to build the site
+- `docs/`: the spec and deployment notes
 
 ## Editing content
 
